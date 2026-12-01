@@ -1,3 +1,6 @@
+{{- /* The service re-reads the PAT file on every use, so a rotation must not restart it. */ -}}
+{{- define "sandbox.netbirdPatSecret" -}}netbird-pat{{- end -}}
+
 {{- define "sandbox.netbirdMount" -}}
 {{- if .Values.netbird.clientManagementUrl -}}
 {{- $_ := set .Values.mounts "pat" (dict
@@ -6,6 +9,6 @@
       "isOneFile" true
       "subPath" false
       "mode" "0600"
-      "type" (dict "secret" (dict "secretName" "netbird-pat"))) -}}
+      "type" (dict "secret" (dict "secretName" (include "sandbox.netbirdPatSecret" .)))) -}}
 {{- end -}}
 {{- end -}}

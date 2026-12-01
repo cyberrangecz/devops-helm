@@ -6,6 +6,9 @@ metadata:
   name: {{ .name }}
   annotations:
     reloader.stakater.com/auto: "true"
+    {{- with .reloaderExcludeSecrets }}
+    secrets.exclude.reloader.stakater.com/reload: {{ . | quote }}
+    {{- end }}
   labels: {{- include "common.labels" . | nindent 4 }}
 spec:
   replicas: {{ .replicasCount }}
