@@ -8,6 +8,7 @@ global:
   guacamoleUserPassword: guac-user
   crczpTerraformBackendType: 'kubernetes'
   corsWhitelist:
+  traineeSandboxAllocation: false  # lets trainees of unmanaged instances allocate their own sandbox on entry (frontend and training)
   imageCredentials:
     registry: ghcr.io
     username:

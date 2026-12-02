@@ -28,7 +28,7 @@ data:
     answers-storage.uri=http://{{ .Values.global.services.answersStorage.name }}:{{ .Values.global.services.answersStorage.port }}{{ .Values.global.services.answersStorage.contextPath }}
 
     ## let trainees of instances that are not managed allocate their own sandbox when they enter the instance
-    single.sandbox.per.user.enabled=true
+    single.sandbox.per.user.enabled={{ .Values.global.traineeSandboxAllocation | default false }}
 
     # Specify the IP address of the Syslog server where the logs from the sandboxes are sent (default: 127.0.0.1)
     central.syslog.ip={{ .Values.global.headHost }}

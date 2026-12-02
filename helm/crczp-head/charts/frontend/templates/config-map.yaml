@@ -7,7 +7,7 @@ data:
   config.json: |
     {
       "enableLocalMode": false,
-      "enableTraineeSandboxAllocation": true,
+      "enableTraineeSandboxAllocation": {{ .Values.global.traineeSandboxAllocation | default false }},
       "defaultPageSize": 15,
       "polling": {
         "pollingPeriodShort": "2s",
@@ -16,7 +16,7 @@ data:
       },
       "caching": {
         "eventCacheTtl": "7d",
-        "entityCacheTtl": "30m",
+        "entityCacheTtl": "3m",
         "eventCacheMaxSize": "2GB"
       },
       "basePaths": {
@@ -25,6 +25,9 @@ data:
         "userAndGroup": "https://{{ .Values.global.headHost }}{{ .Values.global.services.userAndGroup.contextPath }}",
         "mitre": "https://{{ .Values.global.headHost }}{{ .Values.global.services.mitre.contextPath }}",
         "guacamole": "https://{{ .Values.global.headHost }}{{ .Values.global.services.guacamole.contextPath }}"
+      },
+      "sandboxAccess": {
+        "vpn": false
       },
       "roleMapping": {
         "uagAdmin": "ROLE_USER_AND_GROUP_ADMINISTRATOR",
