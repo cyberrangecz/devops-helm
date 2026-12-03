@@ -3,7 +3,7 @@ name: crczp-head
 description: A Helm umbrella chart for deploying a head services
 type: application
 version: 5.1.3
-appVersion: v2026.08
+appVersion: v2026.12
 dependencies:
   - name: common
     version: 1.0.0
