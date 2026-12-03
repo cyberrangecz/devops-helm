@@ -2,7 +2,7 @@ replicasCount: 1
 
 image:
   url: ghcr.io/cyberrangecz/backend-sandbox-platform/sandbox-service
-  tag: v4.0.0
+  tag: v4.5.0
 
 environments:
   SERVICE_PRECONDITION: "uag-service:8084"
