@@ -14,4 +14,7 @@ mounts:
       configMap:
         name: angular-frontend-configmap
 
+sandboxAccess:
+  vpn: false  # offer the VPN config download for sandboxes
+
 releaseVersion: v2026.12

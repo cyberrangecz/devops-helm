@@ -27,7 +27,7 @@ data:
         "guacamole": "https://{{ .Values.global.headHost }}{{ .Values.global.services.guacamole.contextPath }}"
       },
       "sandboxAccess": {
-        "vpn": false
+        "vpn": {{ .Values.sandboxAccess.vpn | default false }}
       },
       "roleMapping": {
         "uagAdmin": "ROLE_USER_AND_GROUP_ADMINISTRATOR",
