@@ -136,6 +136,11 @@ orphanedCloudResourceDeletion:
   # Container resource requests and limits; empty sets none.
   resources: {}
 
+# Deletion of the sandbox CronJobs already in the namespace before a fresh install.
+staleCronJobsCleanup:
+  # Image with kubectl as its entrypoint.
+  image: registry.k8s.io/kubectl:v1.36.7
+
 redis:
   defaultCacheTimeout: 86400
   uagCacheTimeout: 86400
