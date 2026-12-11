@@ -22,6 +22,7 @@ helm repo add jetstack https://charts.jetstack.io
 helm repo add stakater https://stakater.github.io/stakater-charts
 helm repo add cloudnative-pg https://cloudnative-pg.github.io/charts
 helm repo add opensearch https://opensearch-project.github.io/helm-charts/
+helm repo add valkey https://valkey.io/valkey-helm/
 helm repo update
 
 helm upgrade --install cnpg cloudnative-pg/cloudnative-pg \
@@ -42,6 +43,13 @@ helm upgrade --install opensearch opensearch/opensearch \
   --create-namespace \
   --version 3.5.0 \
   -f /vagrant/values-opensearch.yaml \
+  --wait
+
+helm upgrade --install valkey valkey/valkey \
+  --namespace valkey \
+  --create-namespace \
+  --version 1.1.1 \
+  -f /vagrant/values-valkey.yaml \
   --wait
 
 helm upgrade --install reloader stakater/reloader \

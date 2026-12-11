@@ -25,7 +25,7 @@ global:
 
 
   redis:
-    serviceName: crczp-redis
+    serviceName: crczp-valkey.valkey.svc.cluster.local
     port: 6379
     db: 0
 

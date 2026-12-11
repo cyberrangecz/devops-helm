@@ -1,0 +1,27 @@
+fullnameOverride: crczp-valkey
+
+image:
+  registry: ghcr.io
+  repository: cyberrangecz/docker-dependencies-mirror/valkey
+  tag: "9.2.2"
+
+# Keeps queued and running sandbox jobs across restarts; Helm keeps the claim on uninstall.
+persistence:
+  enabled: true
+  size: 2Gi
+  keepOnUninstall: true
+
+# volatile-lru evicts only keys with a TTL (caches, finished and failed jobs),
+# never queued or running rq jobs, which have none.
+extraConfig: |
+  appendonly yes
+  appendfsync everysec
+  maxmemory 256mb
+  maxmemory-policy volatile-lru
+
+# Twice maxmemory: rewriting the append-only file forks Valkey.
+resources:
+  requests:
+    memory: 128Mi
+  limits:
+    memory: 512Mi
