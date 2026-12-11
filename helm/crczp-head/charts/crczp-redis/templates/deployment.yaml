@@ -1,2 +1,15 @@
-{{- include "common.deployment.header" (dict "name" .Values.global.redis.serviceName "replicasCount" .Values.replicasCount "chart" .Chart "release" .Release "extraLabels" .Values.extraLabels) }}
-{{- include "common.deployment.containers" (dict "name" .Values.global.redis.serviceName "ports" .Values.ports "Values" .Values) }}
+{{- $values := deepCopy .Values }}
+{{- $strategy := "" }}
+{{- $args := "" }}
+{{- if .Values.pvc.enabled }}
+{{- /* Recreate: two Redis processes must never write the same append-only file. */}}
+{{- $strategy = "Recreate" }}
+{{- $args = "[\"--appendonly\",\"yes\",\"--appendfsync\",\"everysec\",\"--dir\",\"/data\"]" }}
+{{- /* subPath keeps lost+found of a new ext4 volume out of /data, else the image won't chown /data. */}}
+{{- $_ := set $values "mounts" (dict "data" (dict "mountPath" "/data" "subPath" true "type" (dict "persistentVolumeClaim" (dict "claimName" .Values.global.redis.serviceName)))) }}
+{{- end }}
+{{- include "common.deployment.header" (dict "name" .Values.global.redis.serviceName "replicasCount" .Values.replicasCount "strategy" $strategy "chart" .Chart "release" .Release "extraLabels" .Values.extraLabels) }}
+{{- include "common.deployment.containers" (dict "name" .Values.global.redis.serviceName "ports" .Values.ports "Values" $values "args" $args) }}
+{{- if .Values.pvc.enabled }}
+{{- include "common.deployment.volumes" (dict "Values" $values) }}
+{{- end }}

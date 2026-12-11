@@ -17,6 +17,10 @@ spec:
   {{- if .strategy }}
   strategy:
     type: {{ .strategy }}
+    {{- if eq .strategy "Recreate" }}
+    # Drops the rolling update defaults a Deployment keeps when it switches to Recreate.
+    rollingUpdate: null
+    {{- end }}
   {{- end }}
   template:
     metadata:

@@ -2,9 +2,17 @@ replicasCount: 1
 
 image:
   url: ghcr.io/cyberrangecz/docker-dependencies-mirror/redis
-  tag: 6.2.6
+  tag: 8.10.3
 
 ports:
   - port: 6379
     protocol: TCP
     probe: true
+
+# Volume that keeps the Redis data, so the queued and running sandbox jobs survive a restart.
+# Redis then logs every write to it (append-only file) and replays the log when it starts.
+pvc:
+  enabled: true
+  size: 2Gi
+  storageClassName: local-path
+  accessMode: ReadWriteOnce
