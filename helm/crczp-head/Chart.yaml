@@ -2,7 +2,7 @@ apiVersion: v2
 name: crczp-head
 description: A Helm umbrella chart for deploying a head services
 type: application
-version: 6.0.0
+version: 6.1.0
 appVersion: v2026.12
 dependencies:
   - name: common
