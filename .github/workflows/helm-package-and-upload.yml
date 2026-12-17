@@ -6,6 +6,9 @@ on:
       - "**"  # Matches all branches
   workflow_dispatch:  # Allows manual triggering from the Actions tab
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,6 +41,8 @@ jobs:
   upload:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
     env:
       OWNER: ${{ github.repository_owner }}
       GH_REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
