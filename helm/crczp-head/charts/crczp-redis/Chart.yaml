@@ -1,6 +1,6 @@
 apiVersion: v2
 name: crczp-redis
-description: Redis Helm chart used by head services
+description: Valkey (Redis-compatible) Helm chart used by head services
 type: application
 version: 2.0.0
 dependencies:

@@ -2,7 +2,7 @@
 {{- $strategy := "" }}
 {{- $args := "" }}
 {{- if .Values.pvc.enabled }}
-{{- /* Recreate: two Redis processes must never write the same append-only file. */}}
+{{- /* Recreate: two Valkey processes must never write the same append-only file. */}}
 {{- $strategy = "Recreate" }}
 {{- $args = "[\"--appendonly\",\"yes\",\"--appendfsync\",\"everysec\",\"--dir\",\"/data\"]" }}
 {{- /* subPath keeps lost+found of a new ext4 volume out of /data, else the image won't chown /data. */}}
