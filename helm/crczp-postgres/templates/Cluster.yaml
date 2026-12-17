@@ -13,7 +13,7 @@ metadata:
   name: {{ .Values.cluster.name }}
 spec:
   instances: {{ .Values.cluster.instances }}
-  imageName: {{ .Values.cluster.image }}
+  imageName: {{ .Values.cluster.imageName }}
   storage:
     size: {{ .Values.cluster.storageSize }}
   superuserSecret:
