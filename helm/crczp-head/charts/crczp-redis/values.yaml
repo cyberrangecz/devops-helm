@@ -9,6 +9,20 @@ ports:
     protocol: TCP
     probe: true
 
+# Memory cap for all databases. At the cap, volatile-lru evicts only keys with a TTL
+# (caches, finished and failed jobs), never queued or running rq jobs, which have none.
+# Writes fail once no key with a TTL is left.
+maxmemory: 256mb
+maxmemoryPolicy: volatile-lru
+
+# The limit stays at twice maxmemory: rewriting the append-only file forks Valkey,
+# and the copy can briefly need as much memory again.
+resources:
+  requests:
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+
 # Volume that keeps the Valkey data, so the queued and running sandbox jobs survive a restart.
 # Valkey then logs every write to it (append-only file) and replays the log when it starts.
 pvc:
