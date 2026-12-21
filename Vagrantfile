@@ -109,13 +109,13 @@ Vagrant.configure("2") do |config|
   config.vm.provision "shell", inline: $script
 
   config.vm.provider "virtualbox" do |vb, override|
-    override.vm.box = "ubuntu/jammy64"
+    override.vm.box = "bento/ubuntu-26.04"
     vb.memory = 10240
     vb.cpus = 4
   end
 
   config.vm.provider "libvirt" do |libvirt, override|
-    override.vm.box = "generic/ubuntu2204"
+    override.vm.box = "bento/ubuntu-26.04"
     override.vm.synced_folder ".", "/vagrant", type: "nfs", nfs_udp: false, nfs_version: 4
     libvirt.memory = 10240
     libvirt.cpus = 4
