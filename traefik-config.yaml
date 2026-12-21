@@ -18,7 +18,8 @@ spec:
     # no load balancer
     service:
       enabled: true
-      type: ClusterIP
+      spec:
+        type: ClusterIP
 
     # use host network for directly port listening
     hostNetwork: true
