@@ -5,7 +5,7 @@ fullnameOverride: crczp-opensearch
 replicas: 1
 
 image:
-  tag: "2.19.0"
+  tag: "2.19.9"
 
 opensearchJavaOpts: "-Xms1g -Xmx1g -Dlog4j2.formatMsgNoLookups=true -XX:-UseBASE64Intrinsics"
 

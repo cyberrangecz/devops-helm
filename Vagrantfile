@@ -12,7 +12,7 @@ apt install nfs-common -y
 mkdir -p /var/lib/rancher/k3s/server/manifests/
 cp /vagrant/traefik-config.yaml /var/lib/rancher/k3s/server/manifests/traefik-config.yaml
 
-curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.33.1+k3s1 sh -s -
+curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.37.4+k3s1 sh -s -
 curl -sfL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash -
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 echo "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml" >> ~/.bashrc
@@ -28,7 +28,7 @@ helm repo update
 helm upgrade --install cnpg cloudnative-pg/cloudnative-pg \
   --namespace cnpg-system \
   --create-namespace \
-  --version 0.24.0 \
+  --version 0.30.0 \
   --set config.clusterWide=true \
   --wait
 
@@ -55,13 +55,14 @@ helm upgrade --install valkey valkey/valkey \
 helm upgrade --install reloader stakater/reloader \
   --namespace reloader \
   --create-namespace \
+  --version 2.2.21 \
   --wait
 
 helm upgrade --install cert-manager jetstack/cert-manager \
   --namespace cert-manager \
   --create-namespace \
-  --version v1.7.0 \
-  --set installCRDs=true \
+  --version v1.22.0 \
+  --set crds.enabled=true \
   --wait
 
 helm upgrade --install crczp-certs /vagrant/helm/crczp-certs \
@@ -79,7 +80,7 @@ helm upgrade --install crczp-gen-users /vagrant/helm/crczp-gen-users \
 helm upgrade --install keycloak-operator oci://quay.io/keycloak/keycloak-operator-helm \
   --namespace keycloak-system \
   --create-namespace \
-  --version 26.8.0 \
+  --version 26.8.4 \
   --set operator.envs.QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKCONTROLLER_NAMESPACES=crczp \
   --set operator.envs.QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKREALMIMPORTCONTROLLER_NAMESPACES=crczp \
   --set operator.envs.QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKOIDCCLIENTCONTROLLER_NAMESPACES=crczp \
@@ -89,7 +90,7 @@ helm upgrade --install keycloak-operator oci://quay.io/keycloak/keycloak-operato
 helm upgrade --install keycloak-resource-operator oci://ghcr.io/hostzero-gmbh/charts/keycloak-operator \
   --namespace keycloak-resource-operator \
   --create-namespace \
-  --version 0.13.1 \
+  --version 0.16.0 \
   --wait
 
 helm upgrade --install crczp-head /vagrant/helm/crczp-head \
