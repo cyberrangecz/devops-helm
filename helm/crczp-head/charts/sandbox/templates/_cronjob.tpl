@@ -36,7 +36,8 @@ spec:
           imagePullSecrets:
             - name: github-auth-secret
           {{- end }}
-{{- include "common.deployment.containers" (dict "name" .name "Values" $cronValues "command" "sh" "args" (printf "[\"-c\",\"update-ca-certificates && python3 manage.py %s\"]" .command) "portsDisabled" true) | indent 4 }}
+{{- /* The API pod runs the migrations at startup, and a scheduled run can start before they finish. */}}
+{{- include "common.deployment.containers" (dict "name" .name "Values" $cronValues "command" "sh" "args" (printf "[\"-c\",\"update-ca-certificates && until python3 manage.py migrate --check; do echo 'Waiting for database migrations'; sleep 5; done && python3 manage.py %s\"]" .command) "portsDisabled" true) | indent 4 }}
 {{- with $cron.resources }}
               resources: {{- toYaml . | nindent 16 }}
 {{- end }}
