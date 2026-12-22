@@ -72,9 +72,22 @@ jobs:
 
       - name: Push to Github OCI Repository
         run: |
-          helm push ./crczp-certs-*.tgz     oci://ghcr.io/$OWNER/$CHANNEL #todo: How to set the channel up?
-          helm push ./crczp-head-*.tgz  oci://ghcr.io/$OWNER/$CHANNEL #todo: How to set the channel up?
-          helm push ./crczp-gen-users-*.tgz oci://ghcr.io/$OWNER/$CHANNEL #todo: How to set the channel up?
-          helm push ./crczp-postgres-*.tgz  oci://ghcr.io/$OWNER/$CHANNEL #todo: How to set the channel up?
+          # GHCR sometimes answers "not found" when tagging a manifest it has just stored.
+          push_chart() {
+            for attempt in 1 2 3 4 5; do
+              helm push "$1" "oci://ghcr.io/$OWNER/$CHANNEL" && return 0
+              if [ "$attempt" -lt 5 ]; then
+                echo "::warning::Push of $1 failed (attempt $attempt of 5), retrying"
+                sleep $((attempt * 5))
+              fi
+            done
+            echo "::error::Push of $1 failed after 5 attempts"
+            return 1
+          }
+
+          push_chart ./crczp-certs-*.tgz #todo: How to set the channel up?
+          push_chart ./crczp-head-*.tgz
+          push_chart ./crczp-gen-users-*.tgz
+          push_chart ./crczp-postgres-*.tgz
         shell: bash
 
